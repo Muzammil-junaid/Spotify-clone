@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Spotify - Artist</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="box">
+        <a href="index.html" class="logo">
+          <span class="logo-dot" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12S6.2 22.5 12 22.5 22.5 17.8 22.5 12 17.8 1.5 12 1.5zm4.81 15.14a.75.75 0 01-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.16a.75.75 0 01-.33-1.46c4.57-1.04 8.5-.59 11.66 1.34a.75.75 0 01.25 1.03zm1.47-3.27a.94.94 0 01-1.29.31c-3.23-1.99-8.15-2.56-11.97-1.4a.94.94 0 01-.55-1.8c4.36-1.32 9.78-.68 13.5 1.6a.94.94 0 01.31 1.29zm.13-3.41c-3.87-2.3-10.26-2.51-13.96-1.39a1.12 1.12 0 11-.65-2.15c4.24-1.29 11.29-1.04 15.75 1.61a1.12 1.12 0 01-1.14 1.93z"/></svg>
+          </span>
+          Spotify
+        </a>
+        <ul class="nav">
+          <li><a href="index.html"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 1.515a3 3 0 00-3 0L3 5.845a2 2 0 00-1 1.732V21a1 1 0 001 1h6a1 1 0 001-1v-6h4v6a1 1 0 001 1h6a1 1 0 001-1V7.577a2 2 0 00-1-1.732l-7.5-4.33z"/></svg> Home</a></li>
+          <li><a href="search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg> Search</a></li>
+          <li><a href="playlist.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> Playlists</a></li>
+          <li><a href="premium.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Premium</a></li>
+          <li><button type="button" class="nav-action" data-open-yt-modal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> Play YouTube URL</button></li>
+        </ul>
+      </div>
+      <div class="box library">
+        <div class="library-head">
+          <a href="playlist.html">Your Library</a>
+          <button type="button" data-open-yt-modal title="Add from YouTube URL" aria-label="Add YouTube URL">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg>
+          </button>
+        </div>
+        <ul class="lib-list" id="sidebarLib"></ul>
+      </div>
+    </aside>
+
+    <main class="main purple">
+      <div class="topbar">
+        <div class="arrows">
+          <button type="button" class="arrow" data-dir="back" aria-label="Go back">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"/></svg>
+          </button>
+          <button type="button" class="arrow" data-dir="fwd" aria-label="Go forward">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="top-actions">
+          <a href="premium.html" class="btn btn-white btn-small">Explore Premium</a>
+          <a href="login.html#signup" class="btn btn-ghost">Sign up</a>
+          <a href="login.html" class="btn btn-white btn-small">Log in</a>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="artist-hero" id="artistHero">
+          <div class="verified">
+            <b>
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5"/></svg>
+            </b>
+            Verified Artist
+          </div>
+          <h1 id="artistName">Karan Aujla</h1>
+          <p id="artistListeners"></p>
+        </div>
+
+        <ul class="pl-actions">
+          <li>
+            <button type="button" class="big-play" aria-label="Play artist">
+              <svg viewBox="0 0 16 16" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M4 2.6v10.8L13 8z"/></svg>
+            </button>
+          </li>
+          <li><button type="button" class="btn btn-outline btn-small follow-btn">Follow</button></li>
+        </ul>
+
+        <div class="section-head" style="margin-top:8px"><h2>Popular</h2></div>
+        <table class="tracks">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Title</th>
+              <th class="album">Plays</th>
+              <th class="like-cell"></th>
+              <th class="time">Time</th>
+            </tr>
+          </thead>
+          <tbody id="artistPopularBody"></tbody>
+        </table>
+
+        <div class="section-head"><h2>Discography</h2></div>
+        <ul class="grid" id="artistDisco"></ul>
+
+        <div class="section-head"><h2>Fans also like</h2></div>
+        <ul class="grid" id="artistFans"></ul>
+
+        <div class="section-head"><h2>About</h2></div>
+        <div class="about">
+          <div class="pic"><img id="artistAboutImg" src="" alt="Artist"></div>
+          <div>
+            <h3 id="artistAboutName"></h3>
+            <p id="artistAboutBio"></p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="script.js" charset="UTF-8"></script>
+</body>
+</html>
